@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>작가의 창 로고 투표</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;900&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<style>
+/* VOICE: 조용하고 품위 있는 출판사의 신간 카탈로그. 여백과 정돈된 활자.
+   IDEA: 출판사가 서점에 돌리는 '도서 목록' — 후보 로고 하나하나가 목록의 한 권.
+   PICTURE: 남색 표지 위 창틀 속에 펼쳐진 책, 그리고 투표 목록 자체.
+   COLOUR and TYPE: 딥 네이비 #081B42 지배, 퓨어 화이트 바탕, 일렉트릭 블루 #1246FF 하나의 강조. Noto Serif KR 제목 + Pretendard 본문.
+   LAYOUT: 표지 밴드 → 신중 투표 안내 → 후보 목록(1/2열) → 결과. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#060f24);--paper:light-dark(#f4f6fb,#0b1733);--ink:light-dark(#081B42,#e8edf8);--soft:light-dark(#4a5778,#a9b4cf);--line:light-dark(#dbe1ee,#1d2c50);--navy:#081B42;--blue:#1246FF;--blue-ink:light-dark(#1246FF,#7f9dff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Pretendard,"Pretendard Variable","Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+h1,h2,h3{font-family:"Noto Serif KR",serif;line-height:1.15;text-wrap:balance;margin:0}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.cover{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+.cover .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(20px,4vw,56px);align-items:center}
+.cover .pub{font-size:15px;color:#b9c6ea;margin:0 0 14px}
+.cover h1{font-size:clamp(32px,5.4vw,56px);font-weight:900;color:#fff}
+.cover .lead{font-size:17px;color:#d5ddf3;margin:18px 0 0;max-width:34em}
+.cover svg{width:100%;height:auto;display:block;max-height:340px}
+.meta{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:22px;font-size:15px;color:#b9c6ea}
+.meta b{color:#fff;font-weight:700}
+@media(max-width:760px){.cover .wrap{grid-template-columns:1fr}.cover svg{max-height:200px}}
+</style>
+<header class="band cover">
+  <div class="wrap">
+    <div>
+      <p class="pub">출판사 작가의 창 · WRITER'S WINDOW</p>
+      <h1>작가의 창,<br>어떤 얼굴로 세상에 나갈까요?</h1>
+      <p class="lead">브랜드 로고 후보 10종을 한 권의 도서 목록처럼 모았습니다. 로고와 함께 담긴 브랜드 이야기와 컬러를 천천히 읽어 보시고, 출판사 작가의 창에 가장 어울리는 로고 하나에 투표해 주세요.</p>
+      <div class="meta"><span>후보 <b>10종</b></span><span>투표 <b>1인 1회</b></span><span>참여 <b id="voteCount">–</b></span></div>
+    </div>
+    <svg viewBox="0 0 400 300" role="img" aria-label="창틀 안에 펼쳐진 책 일러스트">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1246FF"/><stop offset="1" stop-color="#0a2a9e"/></linearGradient>
+        <linearGradient id="pg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dfe6fb"/></linearGradient>
+      </defs>
+      <ellipse cx="200" cy="282" rx="150" ry="10" fill="#000" opacity=".28"/>
+      <rect x="70" y="18" width="260" height="250" rx="16" fill="#0f2a63"/>
+      <rect x="86" y="34" width="228" height="218" rx="8" fill="url(#sky)"/>
+      <circle cx="270" cy="78" r="22" fill="#fff" opacity=".9"/>
+      <g fill="#fff" opacity=".18"><rect x="104" y="70" width="60" height="6" rx="3"/><rect x="118" y="84" width="40" height="6" rx="3"/><rect x="232" y="122" width="54" height="6" rx="3"/></g>
+      <rect x="196" y="34" width="8" height="218" fill="#0f2a63"/>
+      <rect x="86" y="140" width="228" height="8" fill="#0f2a63"/>
+      <path d="M200 236 C170 214 128 210 96 218 L96 168 C130 160 172 166 200 188 Z" fill="url(#pg)"/>
+      <path d="M200 236 C230 214 272 210 304 218 L304 168 C270 160 228 166 200 188 Z" fill="#fff"/>
+      <path d="M200 188 L200 236" stroke="#081B42" stroke-width="3"/>
+      <g stroke="#1246FF" stroke-width="3" stroke-linecap="round" opacity=".7"><path d="M114 186 C140 180 166 184 186 196"/><path d="M114 200 C140 194 166 198 186 210"/><path d="M214 196 C234 184 260 180 286 186"/><path d="M214 210 C234 198 260 194 286 200"/></g>
+      <path d="M262 44 L300 30 L292 56 Z" fill="#fff" opacity=".85"/>
+    </svg>
+  </div>
+</header>
+
+<style>
+.notice{background:var(--paper);border-bottom:1px solid var(--line)}
+.notice .box{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px 22px;align-items:start;background:var(--bg);border:2px solid var(--blue);border-radius:18px;padding:clamp(20px,3vw,34px);box-shadow:0 18px 40px -24px rgba(18,70,255,.55)}
+.notice .seal{width:64px;height:64px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font:900 26px/1 "Noto Serif KR",serif}
+.notice h2{font-size:clamp(23px,3vw,32px);color:var(--ink)}
+.notice h2 em{font-style:normal;color:var(--blue-ink)}
+.notice p{margin:10px 0 0;font-size:17px;color:var(--soft)}
+.notice ol{margin:14px 0 0;padding-left:1.2em;color:var(--ink)}
+.notice li{margin:4px 0}
+.status{margin-top:16px;padding:12px 16px;border-radius:12px;background:var(--paper);font-size:15px;color:var(--ink)}
+.status.ok{background:light-dark(#e8eeff,#132a66)}
+@media(max-width:600px){.notice .box{grid-template-columns:1fr}.notice .seal{width:52px;height:52px;font-size:22px}}
+</style>
+<section class="band notice" aria-labelledby="ntitle">
+  <div class="wrap box">
+    <div class="seal" aria-hidden="true">1</div>
+    <div>
+      <h2 id="ntitle">투표는 <em>딱 한 번</em>만 할 수 있어요. 신중하게 골라 주세요.</h2>
+      <p>한 번 투표하면 다시 고치거나 취소할 수 없습니다. 작가의 창이 오래 쓰게 될 얼굴이니, 10개 후보를 끝까지 살펴본 뒤 마음에 가장 오래 남는 로고 하나에 투표해 주세요.</p>
+      <ol>
+        <li>로고와 브랜드 설명, 브랜드 컬러를 모두 읽어 봅니다.</li>
+        <li>마음에 드는 후보의 <b>이 로고에 투표하기</b>를 누릅니다.</li>
+        <li>확인 창에서 한 번 더 살펴본 뒤 <b>투표 확정</b>을 누르면 끝!</li>
+      </ol>
+      <div class="status" id="status" role="status">투표 준비 중입니다…</div>
+    </div>
+  </div>
+</section>
+
+<style>
+.list h2.sec{font-size:clamp(26px,3.4vw,38px)}
+.list .sub{color:var(--soft);margin:8px 0 28px}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(10px,1.6vw,20px)}
+@media(max-width:640px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .2s,box-shadow .2s,transform .2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 16px 34px -22px rgba(8,27,66,.45)}
+.card.mine{border:2px solid var(--blue);box-shadow:0 20px 44px -26px rgba(18,70,255,.6)}
+.plate{display:block;width:100%;background:#fff;border:0;border-bottom:1px solid var(--line);padding:clamp(34px,3.4vw,42px) clamp(10px,1.4vw,16px) clamp(14px,1.6vw,20px);position:relative;cursor:zoom-in}
+.plate img{display:block;width:100%;height:auto;aspect-ratio:1000/345;object-fit:contain}
+.plate .zoom{position:absolute;right:8px;bottom:6px;font-size:12px;color:#4a5778}
+.no{position:absolute;top:8px;left:8px;font:900 13px/1 "Noto Serif KR",serif;color:#081B42;background:#eef2fc;border-radius:999px;padding:6px 10px}
+.badge{position:absolute;top:8px;right:8px;font-size:12px;font-weight:700;color:#fff;background:var(--blue);border-radius:999px;padding:5px 9px}
+.body{padding:clamp(10px,1.4vw,16px);display:flex;flex-direction:column;gap:10px;flex:1}
+.body h3{font-size:clamp(15px,1.4vw,17px);line-height:1.35}
+.more{background:none;border:0;padding:0;color:var(--blue-ink);font-size:14px;font-weight:600;text-align:left;min-height:28px}
+.det{position:fixed;inset:0;background:rgba(4,10,28,.66);display:none;align-items:center;justify-content:center;padding:16px;z-index:15}
+.det.open{display:flex}
+.det .in{background:var(--bg);color:var(--ink);border-radius:20px;width:100%;max-width:920px;max-height:calc(100dvh - 32px);overflow:auto;box-shadow:0 30px 60px rgba(0,0,0,.4)}
+.det .big{background:#fff;padding:clamp(24px,5vw,56px) clamp(16px,5vw,64px);position:relative;border-bottom:1px solid var(--line)}
+.det .big img{display:block;width:100%;height:auto}
+.det .big .no{top:14px;left:14px;font-size:15px;padding:7px 12px}
+.det .x{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:#eef2fc;color:#081B42;font-size:22px;line-height:1}
+.det .txt{padding:clamp(18px,3vw,30px);display:flex;flex-direction:column;gap:14px}
+.det h3{font-size:clamp(22px,2.6vw,28px)}
+.det .nav{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;margin-top:4px}
+.det .nav button{min-height:50px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700;padding:0 16px}
+.det .nav .vote{margin:0}
+@media(max-width:520px){.det .nav{grid-template-columns:1fr 1fr}.det .nav .vote{grid-column:1/-1;grid-row:1}}
+.slogan{font-family:"Noto Serif KR",serif;font-weight:600;font-size:17px;color:var(--blue-ink);margin:0}
+.slogan small{display:block;font-family:Pretendard,sans-serif;font-weight:500;font-size:14px;color:var(--soft);margin-top:2px}
+.desc{margin:0;color:var(--ink)}
+.points{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.points li{font-size:14px;padding:5px 11px;border-radius:999px;background:var(--paper);color:var(--ink)}
+.colors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.sw{border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:13px;line-height:1.4}
+.sw i{display:block;height:44px}
+.sw div{padding:8px 10px}
+.sw b{display:block;font-size:14px}
+.sw span{color:var(--soft)}
+.sw code{font:600 13px/1 ui-monospace,Menlo,monospace;white-space:nowrap}
+@media(max-width:420px){.colors{grid-template-columns:1fr}.sw{display:grid;grid-template-columns:56px minmax(0,1fr)}.sw i{height:auto}}
+.vote{margin-top:auto;min-height:44px;border-radius:10px;border:2px solid var(--navy);background:var(--navy);color:#fff;font-weight:700;font-size:15px;padding:8px 10px;line-height:1.3}
+.det .vote{font-size:17px}
+.vote{border-color:light-dark(#081B42,#7f9dff)}
+.vote:hover:not(:disabled){background:var(--blue);border-color:var(--blue)}
+.vote:disabled{cursor:not-allowed;background:var(--paper);color:var(--soft);border-color:var(--line)}
+.card.mine .vote:disabled{background:var(--blue);color:#fff;border-color:var(--blue)}
+</style>
+<main class="band list" aria-labelledby="ltitle">
+  <div class="wrap">
+    <h2 class="sec" id="ltitle">브랜드 로고 후보 10종</h2>
+    <p class="sub">로고를 누르면 크게 보면서 브랜드 설명과 컬러를 읽을 수 있어요. 세 가지 브랜드 컬러는 같고, 글자 속 상징과 담긴 이야기가 조금씩 다릅니다.</p>
+    <div class="grid" id="grid"></div>
+  </div>
+</main>
+
+<style>
+.results{background:var(--paper);border-top:1px solid var(--line)}
+.results h2{font-size:clamp(24px,3vw,34px)}
+.results .sub{color:var(--soft);margin:8px 0 22px}
+.rows{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:120px minmax(0,1fr) 92px;gap:14px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.row img{width:100%;height:auto;background:#fff;border-radius:6px}
+.row .nm{font-weight:700;font-size:15px}
+.bar{height:12px;border-radius:999px;background:var(--line);overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--blue);border-radius:999px;transition:width .6s ease}
+.row .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700}
+.row .n small{display:block;font-weight:500;color:var(--soft)}
+.row.top{border-color:var(--blue)}
+@media(max-width:600px){.row{grid-template-columns:72px minmax(0,1fr) 70px;gap:10px}}
+.locked{padding:22px;border:1px dashed var(--line);border-radius:14px;color:var(--soft);background:var(--bg)}
+.reset{margin-top:18px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--soft);padding:8px 16px;font-size:14px}
+</style>
+<section class="band results" aria-labelledby="rtitle">
+  <div class="wrap">
+    <h2 id="rtitle">투표 결과</h2>
+    <p class="sub">다른 분들의 선택에 흔들리지 않도록, 결과는 내가 투표를 마친 뒤에 열리고 5초마다 실시간으로 바뀝니다.</p>
+    <div id="results"><div class="locked">투표를 마치면 지금까지의 결과를 볼 수 있어요.</div></div>
+    <button class="reset" id="reset" hidden>결과 초기화 (강사 전용)</button>
+  </div>
+</section>
+
+<style>
+footer{background:var(--navy);color:#b9c6ea;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+footer b{color:#fff;font-family:"Noto Serif KR",serif}
+.dlg{position:fixed;inset:0;background:rgba(4,10,28,.62);display:none;align-items:center;justify-content:center;padding:16px;z-index:20}
+.dlg.open{display:flex}
+.dlg .in{background:var(--bg);color:var(--ink);border-radius:18px;max-width:520px;width:100%;padding:clamp(20px,4vw,30px);box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.dlg h3{font-size:24px}
+.dlg .lg{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;margin:16px 0}
+.dlg .lg img{display:block;width:100%;height:auto}
+.dlg .warn{color:var(--blue-ink);font-weight:700;margin:0 0 6px}
+.dlg p{margin:0}
+.nm-l{display:block;font-weight:700;font-size:15px;margin-top:16px}
+#vname{width:100%;margin-top:6px;min-height:48px;font:16px Pretendard,sans-serif;padding:10px 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+#vname:focus{outline:none;border-color:var(--blue)}
+.derr{color:#d0342c;font-size:14px;min-height:1.4em;margin-top:6px!important}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.acts button{min-height:50px;border-radius:12px;font-weight:700;font-size:16px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.acts .go{background:var(--blue);border-color:var(--blue);color:#fff}
+.acts button:disabled{opacity:.6}
+</style>
+<footer class="band"><div class="wrap"><span><b>작가의 창</b> · WRITER'S WINDOW</span><span>1인 1회 투표 · 화면에는 후보별 득표수만 표시됩니다</span></div></footer>
+
+<div class="det" id="det" role="dialog" aria-modal="true" aria-labelledby="dt">
+  <div class="in">
+    <div class="big"><span class="no" id="dno2"></span><button class="x" id="dx" aria-label="닫기">×</button><img id="dbig" alt=""></div>
+    <div class="txt">
+      <h3 id="dt"></h3>
+      <p class="slogan" id="dslogan"></p>
+      <p class="desc" id="ddesc"></p>
+      <ul class="points" id="dpts"></ul>
+      <div class="colors" id="dcols"></div>
+      <div class="nav"><button id="dprev" aria-label="이전 후보">← 이전</button><button class="vote" id="dvote">이 로고에 투표하기</button><button id="dnext" aria-label="다음 후보">다음 →</button></div>
+    </div>
+  </div>
+</div>
+
+<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dtitle">
+  <div class="in">
+    <h3 id="dtitle">이 로고로 투표할까요?</h3>
+    <div class="lg"><img id="dimg" alt=""></div>
+    <p class="warn">투표는 단 한 번, 확정하면 바꿀 수 없어요.</p>
+    <p id="dname"></p>
+    <label class="nm-l" for="vname">이름 (필수 · 1인 1표 확인용)</label>
+    <input id="vname" type="text" maxlength="30" autocomplete="name" placeholder="예: 홍길동">
+    <p class="derr" id="derr" role="alert"></p>
+    <div class="acts"><button id="dno">다시 살펴볼게요</button><button class="go" id="dyes">투표 확정</button></div>
+  </div>
+</div>
+
+<script>
+{
+const NAVY='#081B42',BLUE='#1246FF',WHITE='#FFFFFF';
+const C=[
+ {name:'블루 사선 · 열린 책',slogan:'작가의 생각, 세상을 여는 창.',en:"A Writer's Thoughts, A Window to the World.",
+  desc:'굵은 기하학 워드마크에 ‘가’를 가로지르는 블루 사선을 더했습니다. ‘창’ 안의 푸른 펼친 책은 지식과 창작의 시작이자, 작가의 생각과 독자의 삶을 잇는 소통의 공간을 뜻합니다.',
+  pts:['‘가’의 블루 사선','‘창’ 속 펼친 책','영문 W 포인트'],col:['지식 · 전문성 · 신뢰','창의성 · 혁신 · 도전','열린 가능성 · 새로운 시작']},
+ {name:'펜촉 포인트',slogan:'작가의 생각과 이야기를 세상으로 연결하는 새로운 창',en:'',
+  desc:'‘창’의 머리에 블루 펜촉을 얹어 글을 쓰는 사람, 작가를 직접 드러냈습니다. 펼친 책은 작가의 지식과 경험이 세상으로 펼쳐지는 모습이며, 장식을 덜어낸 미니멀 디자인으로 종이책·전자책·SNS 어디서나 일관되게 보이도록 설계했습니다.',
+  pts:['‘창’ 위 펜촉','펼친 책','미니멀 워드마크'],col:['지식의 깊이 · 출판의 가치','도전 · 혁신 · 새로운 가능성','순수한 창작 정신 · 시작']},
+ {name:'작 아래 블루 삼각형',slogan:'생각을 글로, 글을 책으로, 책을 세상으로.',en:'',
+  desc:'‘작’ 아래 블루 삼각형은 창작의 시작과 도전, 무한한 성장을 상징합니다. ‘창’의 펼친 책은 작가의 지식과 경험이 세상으로 전달되는 열린 창이며, 영문 WRITER\'S WINDOW는 작가와 독자를 잇는 글로벌 출판 브랜드의 비전을 담았습니다.',
+  pts:['‘작’의 블루 삼각형','‘창’ 속 펼친 책','영문 I 포인트'],col:['신뢰 · 전문성 · 깊이 있는 지식','창의성 · 혁신 · 미래 가능성','순수한 창작 · 열린 사고']},
+ {name:'슬림 영문 · 받침 속 책',slogan:'생각을 책으로, 책을 세상으로.',en:'',
+  desc:'‘창’의 받침 자리에 펼친 책을 담은 것이 핵심입니다. 한 권의 책으로 한 사람의 생각이 세상에 전해지고 또 다른 사람의 성장으로 이어지는 출판의 본질을 표현했고, 가늘고 넓게 벌린 영문은 글로벌 디지털 출판으로의 확장을 뜻합니다.',
+  pts:['받침 속 펼친 책','포인트 최소화','슬림 영문 워드마크'],col:['지식의 깊이 · 신뢰','창의성 · 디지털 출판의 미래','순수한 창작 · 열린 가능성']},
+ {name:'펜촉 + 블루 W',slogan:'당신의 이야기가, 세상을 여는 창이 됩니다.',en:'Your Story, A Window to the World.',
+  desc:'‘창’ 위의 펜촉과 영문 W 속 블루 포인트가 창작의 열정을 경쾌하게 보여 줍니다. 누구나 자신의 지식과 경험을 기록해 자신만의 이야기를 책으로 만들고, 세상과 소통하는 미래를 꿈꾸는 로고입니다.',
+  pts:['‘창’ 위 펜촉','영문 W 포인트','펼친 책'],col:['전문성 · 신뢰 · 안정감','창의성 · 혁신 · 가능성','새 이야기가 시작되는 빈 페이지']},
+ {name:'더블 W 포인트',slogan:'작가의 생각이 책이 되고, 책이 세상을 바라보는 창이 됩니다.',en:'',
+  desc:'펜촉과 크고 선명한 펼친 책, 그리고 영문 두 W에 모두 블루 포인트를 넣어 가장 또렷한 인상을 줍니다. 한글과 영문에 흐르는 블루는 디지털 기술과 출판 콘텐츠가 연결되는 미래지향적 정체성을 표현합니다.',
+  pts:['펜촉','큰 펼친 책','두 W의 블루 포인트'],col:['신뢰 · 전문성 · 출판의 가치','창의성 · 혁신 · 성장','순수한 창작 · 새로운 시작']},
+ {name:'가 속 블루 쐐기',slogan:'생각을 글로, 글을 책으로, 책을 세상으로.',en:'',
+  desc:'‘가’ 안의 푸른 삼각 쐐기는 끊임없는 성장과 미래를 향한 창작자의 열정을 상징합니다. 작가(Writer)와 창(Window), 펼친 책(Open Book)이 만나 작가의 이야기가 독자에게 닿는 소통의 통로를 그려 냅니다.',
+  pts:['‘가’의 블루 쐐기','‘창’ 속 펼친 책','영문 W 포인트'],col:['신뢰 · 전문성 · 지식','창의 · 혁신 · 성장','개방 · 소통 · 시작']},
+ {name:'클래식 펼친 책',slogan:'작가의 생각을 세상의 가치로.',en:"Turning Writers' Ideas into Value for the World.",
+  desc:'다른 포인트를 덜어내고 ‘창’ 속 펼친 책에 시선을 모은 정통형 로고입니다. 책을 지식 전달의 수단을 넘어 세상을 바라보는 새로운 창이자 개인의 가능성을 넓히는 매개체로 바라보는 철학을 담았습니다.',
+  pts:['‘창’ 속 펼친 책','절제된 구성','영문 W 포인트'],col:['지식의 깊이 · 신뢰 · 책임감','창의적 사고 · 디지털 혁신','열린 사고 · 소통']},
+ {name:'의 아래 성장 삼각형',slogan:'당신의 이야기가 세상을 만나는 창',en:'Where Your Story Meets the World',
+  desc:'‘의’ 아래 위를 향한 파란 삼각형이 끊임없는 성장과 도전을 말합니다. 누구에게나 세상과 나눌 가치 있는 이야기가 있고, 작가의 창이 그 이야기가 세상으로 나아가는 첫 번째 창이 되겠다는 다짐을 담았습니다.',
+  pts:['‘의’의 성장 삼각형','‘창’ 속 펼친 책','넓은 영문 자간'],col:['신뢰 · 전문성 · 깊이','혁신 · 창의성 · 성장','순수 · 개방 · 가능성']},
+ {name:'라인 북 미니멀',slogan:'생각을 글로, 글을 책으로, 책을 세상으로.',en:'From Thoughts to Words, From Words to Books, From Books to the World.',
+  desc:'‘창’의 받침을 블루 라인으로 그린 펼친 책으로 표현해 가장 가볍고 현대적인 인상을 줍니다. 개인의 지식과 경험이 사회적 가치로 확장되도록 돕고, 전자책과 AI 기술로 창작의 기회를 넓히는 출판사를 지향합니다.',
+  pts:['라인 드로잉 책','가장 미니멀','영문 W 포인트'],col:['지식의 깊이 · 전문성 · 책임감','도전 · 혁신 · 새로운 가능성','순수한 창작의 시작']}
+];
+const pad=n=>String(n).padStart(2,'0');
+const img=i=>'logos/logo-'+pad(i+1)+'.webp';
+const $=id=>document.getElementById(id);
+const grid=$('grid'),statusEl=$('status');
+const SW=[['딥 네이비',NAVY],['일렉트릭 블루',BLUE],['퓨어 화이트',WHITE]];
+
+grid.innerHTML=C.map((c,i)=>`
+<article class="card" id="c${i}">
+  <button class="plate" data-open="${i}" aria-label="후보 ${i+1} ${c.name} 크게 보기와 설명"><span class="no">${pad(i+1)}</span><span class="badge" hidden>내 선택</span>
+    <img src="${img(i)}" alt="작가의 창 로고 후보 ${i+1}: ${c.name}" width="1000" height="345"><span class="zoom">크게 보기 ⤢</span></button>
+  <div class="body">
+    <h3>${c.name}</h3>
+    <button class="more" data-open="${i}">설명 보기 →</button>
+    <button class="vote" data-i="${i}" disabled>투표 준비 중…</button>
+  </div>
+</article>`).join('');
+const colorsHTML=c=>SW.map((s,k)=>`<div class="sw"><i style="background:${s[1]}${k==2?';box-shadow:inset 0 -1px 0 #dbe1ee':''}"></i><div><b>${s[0]}</b><code>${s[1]}</code><br><span>${c.col[k]}</span></div></div>`).join('');
+let cur=null,lastFocus=null;
+function showDet(i){
+  cur=(i+10)%10;const c=C[cur];
+  $('dno2').textContent='후보 '+pad(cur+1);$('dbig').src=img(cur);$('dbig').alt='후보 '+(cur+1)+' 로고 크게 보기';
+  $('dt').textContent=c.name;
+  $('dslogan').innerHTML=c.slogan+(c.en?`<small>${c.en}</small>`:'');
+  $('ddesc').textContent=c.desc;
+  $('dpts').innerHTML=c.pts.map(p=>`<li>${p}</li>`).join('');
+  $('dcols').innerHTML=colorsHTML(c);
+  paintDet();
+  if(!$('det').classList.contains('open')){lastFocus=document.activeElement;$('det').classList.add('open');document.body.style.overflow='hidden';$('dx').focus()}
+  $('det').querySelector('.in').scrollTop=0;
+}
+function closeDet(){$('det').classList.remove('open');document.body.style.overflow='';cur=null;if(lastFocus)lastFocus.focus()}
+function paintDet(){
+  if(cur===null)return;const b=$('dvote');
+  if(myVote!==null){b.disabled=true;b.textContent=myVote===cur?'✓ 내가 투표한 로고':'이미 투표를 마쳤어요'}
+  else if(canVote){b.disabled=false;b.textContent='후보 '+pad(cur+1)+'에 투표하기'}
+  else{b.disabled=true;b.textContent='투표할 수 없는 상태예요'}
+}
+grid.addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(o)showDet(+o.dataset.open)});
+$('dx').addEventListener('click',closeDet);
+$('det').addEventListener('click',e=>{if(e.target.id==='det')closeDet()});
+$('dprev').addEventListener('click',()=>showDet(cur-1));
+$('dnext').addEventListener('click',()=>showDet(cur+1));
+$('dvote').addEventListener('click',()=>{if(cur!==null&&!$('dvote').disabled){const i=cur;closeDet();openDlg(i)}});
+document.addEventListener('keydown',e=>{if(cur===null||$('dlg').classList.contains('open'))return;if(e.key==='ArrowLeft')showDet(cur-1);if(e.key==='ArrowRight')showDet(cur+1)});
+
+/* ▼▼ 설정: 구글 Apps Script 웹앱 URL을 따옴표 안에 붙여넣으세요 (README 참고) ▼▼ */
+const API_URL='';
+/* ▲▲ 설정 끝 ▲▲ */
+let myVote=null,canVote=false,isOwner=false,counts=Array(10).fill(0),total=0,pick=null,busy=false,adminKey='';
+const setStatus=(t,ok)=>{statusEl.textContent=t;statusEl.classList.toggle('ok',!!ok)};
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+let deviceId=store.get('ww_device');
+if(!deviceId){deviceId=(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2));store.set('ww_device',deviceId)}
+try{adminKey=new URLSearchParams(location.search).get('admin')||''}catch(e){}
+isOwner=!!adminKey;
+const saved=store.get('ww_vote');if(saved!==null&&/^\d$/.test(saved))myVote=+saved;
+async function api(params,body){
+  const url=API_URL+'?'+new URLSearchParams(params).toString();
+  const r=body?await fetch(url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)}):await fetch(url);
+  return r.json();
+}
+function take(d){
+  if(!d||!Array.isArray(d.counts))return;
+  counts=d.counts.slice(0,10).map(n=>Number(n)||0);while(counts.length<10)counts.push(0);
+  total=counts.reduce((x,y)=>x+y,0);
+  if(Number.isInteger(d.mine)){myVote=d.mine;store.set('ww_vote',String(d.mine))}
+}
+
+function paint(){
+  document.querySelectorAll('.vote').forEach(b=>{
+    const i=+b.dataset.i,card=$('c'+i),mine=myVote===i;
+    card.classList.toggle('mine',mine);card.querySelector('.badge').hidden=!mine;
+    if(myVote!==null){b.disabled=true;b.textContent=mine?'✓ 내가 투표한 로고':'투표 완료'}
+    else if(canVote){b.disabled=false;b.textContent='이 로고에 투표하기'}
+    else{b.disabled=true;b.textContent='투표 불가'}
+  });
+  paintDet();
+  $('voteCount').textContent=total+'명';
+  const r=$('results');
+  if(myVote===null&&!isOwner){r.innerHTML='<div class="locked">투표를 마치면 지금까지의 결과를 볼 수 있어요.</div>';$('reset').hidden=true;return}
+  const max=Math.max(...counts);
+  const order=C.map((c,i)=>i).sort((a,b)=>counts[b]-counts[a]||a-b);
+  r.innerHTML='<div class="rows">'+order.map(i=>{const pct=total?Math.round(counts[i]/total*100):0;return `
+    <div class="row${max>0&&counts[i]===max?' top':''}"><img src="${img(i)}" alt="">
+      <div><div class="nm">후보 ${pad(i+1)} · ${C[i].name}${myVote===i?' (내 선택)':''}</div><div class="bar"><i style="width:${pct}%"></i></div></div>
+      <div class="n">${counts[i]}표<small>${pct}%</small></div></div>`}).join('')+'</div>';
+  $('reset').hidden=!isOwner;
+}
+
+function openDlg(i){pick=i;$('dimg').src=img(i);$('dimg').alt='후보 '+(i+1)+' 로고';$('dname').textContent='후보 '+pad(i+1)+' · '+C[i].name+' — 정말 이 로고로 결정하시겠어요?';$('derr').textContent='';$('dlg').classList.add('open');$('vname').focus()}
+function closeDlg(){$('dlg').classList.remove('open');pick=null}
+grid.addEventListener('click',e=>{const b=e.target.closest('.vote');if(b&&!b.disabled)openDlg(+b.dataset.i)});
+$('dno').addEventListener('click',closeDlg);
+$('dlg').addEventListener('click',e=>{if(e.target.id==='dlg')closeDlg()});
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if($('dlg').classList.contains('open'))closeDlg();else if(cur!==null)closeDet()});
+$('vname').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('dyes').click()}});
+$('dyes').addEventListener('click',async()=>{
+  if(pick===null||busy||myVote!==null||!API_URL)return;
+  const name=$('vname').value.trim();
+  if(!name){$('derr').textContent='이름을 입력해 주세요. 같은 이름으로는 한 번만 투표할 수 있어요.';$('vname').focus();return}
+  busy=true;$('dyes').disabled=true;$('dyes').textContent='저장 중…';
+  try{
+    const d=await api({},{action:'vote',logo:pick,name:name.slice(0,30),device:deviceId});
+    take(d);
+    if(d.ok){myVote=pick;store.set('ww_vote',String(pick));setStatus('투표가 완료되었습니다. 후보 '+pad(pick+1)+'에 소중한 한 표를 주셔서 감사합니다!',true);closeDlg();paint();document.querySelector('.results').scrollIntoView({behavior:'smooth'})}
+    else if(d.reason==='name'){$('derr').textContent='이 이름으로는 이미 투표가 되어 있어요. 동명이인이라면 이름 뒤에 소속이나 숫자를 붙여 주세요.'}
+    else if(d.reason==='device'){setStatus('이 기기에서는 이미 투표하셨어요. 투표는 한 번만 할 수 있습니다.',true);closeDlg();paint()}
+    else{$('derr').textContent='저장하지 못했어요. 잠시 후 다시 눌러 주세요.'}
+  }catch(err){$('derr').textContent='네트워크 문제로 저장하지 못했어요. 잠시 후 다시 눌러 주세요.'}
+  finally{busy=false;$('dyes').disabled=false;$('dyes').textContent='투표 확정'}
+});
+$('reset').addEventListener('click',async()=>{
+  const b=$('reset');
+  if(!b.dataset.arm){b.dataset.arm='1';b.textContent='정말 모든 투표를 지울까요? 한 번 더 누르면 초기화됩니다';setTimeout(()=>{delete b.dataset.arm;b.textContent='결과 초기화 (강사 전용)'},6000);return}
+  delete b.dataset.arm;b.disabled=true;b.textContent='초기화 중…';
+  try{const d=await api({},{action:'reset',key:adminKey});if(d.ok){take(d);setStatus('모든 투표를 초기화했습니다.',true)}else setStatus('강사 비밀번호가 맞지 않아 초기화하지 못했어요.')}
+  catch(e){setStatus('초기화하지 못했어요. 잠시 후 다시 시도해 주세요.')}
+  b.disabled=false;b.textContent='결과 초기화 (강사 전용)';paint();
+});
+
+async function refresh(first){
+  try{
+    const d=await api({action:'check',device:deviceId});
+    take(d);
+    if(first){
+      canVote=true;
+      if(myVote!==null)setStatus('투표를 완료하셨어요. 후보 '+pad(myVote+1)+'에 투표하셨습니다. 아래에서 실시간 결과를 확인해 보세요.',true);
+      else setStatus('투표할 준비가 되었습니다. 단 한 번뿐이니 끝까지 살펴보고 골라 주세요.');
+      if(isOwner)setStatus('강사 모드입니다. 실시간 결과가 5초마다 새로 고쳐집니다.',true);
+    }
+    paint();
+  }catch(e){if(first){setStatus('투표 서버에 연결하지 못했어요. 잠시 후 페이지를 새로 열어 주세요.');paint()}}
+}
+if(!API_URL){setStatus('아직 투표 서버가 연결되지 않았어요. (index.html의 API_URL에 Apps Script 주소를 넣어 주세요)');paint()}
+else{
+  refresh(true);
+  setInterval(()=>{if(!document.hidden)refresh(false)},5000);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh(false)});
+}
+}
+</script>
+</body>
+</html>

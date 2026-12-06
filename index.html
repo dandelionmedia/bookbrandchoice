@@ -312,7 +312,7 @@ $('dvote').addEventListener('click',()=>{if(cur!==null&&!$('dvote').disabled){co
 document.addEventListener('keydown',e=>{if(cur===null||$('dlg').classList.contains('open'))return;if(e.key==='ArrowLeft')showDet(cur-1);if(e.key==='ArrowRight')showDet(cur+1)});
 
 /* ▼▼ 설정: 구글 Apps Script 웹앱 URL을 따옴표 안에 붙여넣으세요 (README 참고) ▼▼ */
-const API_URL='';
+const API_URL='https://script.google.com/macros/s/AKfycbzRXCWoz8EwCIvdy_A4cr1lPXyMX-rAAOju-6x33EoWjADfMs-FdIFka-50LdDKtyRv1g/exec';
 /* ▲▲ 설정 끝 ▲▲ */
 let myVote=null,canVote=false,isOwner=false,counts=Array(10).fill(0),total=0,pick=null,busy=false,adminKey='';
 const setStatus=(t,ok)=>{statusEl.textContent=t;statusEl.classList.toggle('ok',!!ok)};

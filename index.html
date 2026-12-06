@@ -340,7 +340,7 @@ function paint(){
     card.classList.toggle('mine',mine);card.querySelector('.badge').hidden=!mine;
     if(myVote!==null){b.disabled=true;b.textContent=mine?'✓ 내가 투표한 로고':'투표 완료'}
     else if(canVote){b.disabled=false;b.textContent='이 로고에 투표하기'}
-    else{b.disabled=true;b.textContent='투표 불가'}
+    else{b.disabled=true;b.textContent=API_URL?'서버 연결 중…':'서버 연결 필요'}
   });
   paintDet();
   $('voteCount').textContent=total+'명';

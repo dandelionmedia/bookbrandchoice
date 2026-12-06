@@ -99,8 +99,10 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offse
 <style>
 .list h2.sec{font-size:clamp(26px,3.4vw,38px)}
 .list .sub{color:var(--soft);margin:8px 0 28px}
-.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(10px,1.6vw,20px)}
-@media(max-width:640px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2.2vw,28px)}
+.grid .plate{padding:clamp(36px,4vw,56px) clamp(14px,3vw,40px) clamp(16px,2.4vw,30px)}
+.grid .body h3{font-size:clamp(15px,1.8vw,20px)}
+@media(min-width:641px){.grid .body{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px 14px}.grid .body h3{grid-column:1}.grid .more{grid-column:1;grid-row:2}.grid .vote{grid-column:2;grid-row:1/3;margin:0;padding:8px 18px}}
 .card{background:var(--bg);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .2s,box-shadow .2s,transform .2s}
 .card:hover{transform:translateY(-3px);box-shadow:0 16px 34px -22px rgba(8,27,66,.45)}
 .card.mine{border:2px solid var(--blue);box-shadow:0 20px 44px -26px rgba(18,70,255,.6)}

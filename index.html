@@ -312,7 +312,7 @@ $('dvote').addEventListener('click',()=>{if(cur!==null&&!$('dvote').disabled){co
 document.addEventListener('keydown',e=>{if(cur===null||$('dlg').classList.contains('open'))return;if(e.key==='ArrowLeft')showDet(cur-1);if(e.key==='ArrowRight')showDet(cur+1)});
 
 /* ▼▼ 설정: 구글 Apps Script 웹앱 URL을 따옴표 안에 붙여넣으세요 (README 참고) ▼▼ */
-const API_URL='https://script.google.com/macros/library/d/1ygxpVuWXqmeHuSVXjFM6Ij9-Fkzxnrl2KKhSYFzgoadPjUKzpUgeZRCR/2';
+const API_URL='https://script.google.com/macros/s/AKfycbzBTyVvahOowP2I4Uum0HENDaor7xb83rwEp3LLBPGKbw9fv035ltuHDjbXm8QRQXRCbA/exec';
 /* ▲▲ 설정 끝 ▲▲ */
 let myVote=null,canVote=false,isOwner=false,counts=Array(10).fill(0),total=0,pick=null,busy=false,adminKey='';
 const setStatus=(t,ok)=>{statusEl.textContent=t;statusEl.classList.toggle('ok',!!ok)};
@@ -322,10 +322,14 @@ if(!deviceId){deviceId=(crypto.randomUUID?crypto.randomUUID():Date.now().toStrin
 try{adminKey=new URLSearchParams(location.search).get('admin')||''}catch(e){}
 isOwner=!!adminKey;
 const saved=store.get('ww_vote');if(saved!==null&&/^\d$/.test(saved))myVote=+saved;
+let connErr='';
 async function api(params,body){
-  const url=API_URL+'?'+new URLSearchParams(params).toString();
-  const r=body?await fetch(url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)}):await fetch(url);
-  return r.json();
+  const url=API_URL.trim()+'?'+new URLSearchParams(params).toString();
+  let r;
+  try{r=body?await fetch(url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)}):await fetch(url)}
+  catch(e){throw new Error('웹 앱에 접속하지 못했어요. Apps Script 배포의 액세스 권한이 \'모든 사용자\'인지, 주소가 /exec로 끝나는지 확인해 주세요.')}
+  const t=await r.text();
+  try{return JSON.parse(t)}catch(e){throw new Error('웹 앱이 투표 데이터 대신 다른 화면을 보냈어요. Code.gs를 붙여넣고 저장한 뒤 새 버전으로 다시 배포했는지 확인해 주세요.')}
 }
 function take(d){
   if(!d||!Array.isArray(d.counts))return;
@@ -340,7 +344,7 @@ function paint(){
     card.classList.toggle('mine',mine);card.querySelector('.badge').hidden=!mine;
     if(myVote!==null){b.disabled=true;b.textContent=mine?'✓ 내가 투표한 로고':'투표 완료'}
     else if(canVote){b.disabled=false;b.textContent='이 로고에 투표하기'}
-    else{b.disabled=true;b.textContent=API_URL?'서버 연결 중…':'서버 연결 필요'}
+    else{b.disabled=true;b.textContent=!API_URL?'서버 연결 필요':(connErr||'서버 연결 중…')}
   });
   paintDet();
   $('voteCount').textContent=total+'명';
@@ -397,9 +401,10 @@ async function refresh(first){
       if(isOwner)setStatus('강사 모드입니다. 실시간 결과가 5초마다 새로 고쳐집니다.',true);
     }
     paint();
-  }catch(e){if(first){setStatus('투표 서버에 연결하지 못했어요. 잠시 후 페이지를 새로 열어 주세요.');paint()}}
+  }catch(e){if(first){connErr='연결 실패';setStatus('투표 서버 연결 실패 — '+(e&&e.message||'잠시 후 페이지를 새로 열어 주세요.'));paint()}}
 }
-if(!API_URL){setStatus('아직 투표 서버가 연결되지 않았어요. (index.html의 API_URL에 Apps Script 주소를 넣어 주세요)');paint()}
+if(API_URL&&!/^https:\/\/script\.google\.com\/macros\/(a\/[^\/]+\/)?s\/.+\/exec\/?$/.test(API_URL.trim())){connErr='주소 확인 필요';setStatus('API_URL 주소 형식이 달라요. 배포 → 배포 관리에서 복사한 https://script.google.com/macros/s/…/exec 주소를 넣어 주세요. (/dev 주소나 편집기 주소는 안 됩니다)');paint()}
+else if(!API_URL){setStatus('아직 투표 서버가 연결되지 않았어요. (index.html의 API_URL에 Apps Script 주소를 넣어 주세요)');paint()}
 else{
   refresh(true);
   setInterval(()=>{if(!document.hidden)refresh(false)},5000);

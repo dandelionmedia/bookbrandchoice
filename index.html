@@ -47,6 +47,13 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .cta{display:inline-flex;align-items:center;gap:10px;margin-top:30px;min-height:52px;padding:0 26px;border-radius:999px;background:#fff;color:#081B42;font-weight:700;text-decoration:none;box-shadow:0 14px 30px -14px rgba(0,0,0,.6);transition:transform .2s}
 .cta:hover{transform:translateY(-2px)}
 .art{margin:0;position:relative}
+.art .plane{animation:drift 6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes drift{0%,100%{transform:translate(0,0) rotate(0)}50%{transform:translate(6px,-8px) rotate(-4deg)}}
+.art .steam{animation:steam 3.2s ease-in-out infinite}
+@keyframes steam{0%,100%{opacity:.15;transform:translateY(2px)}50%{opacity:.6;transform:translateY(-3px)}}
+.art .pen{animation:write 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:0% 100%}
+@keyframes write{0%,100%{transform:rotate(0)}50%{transform:rotate(-6deg) translateX(1px)}}
+
 .art svg{width:100%;height:auto;display:block;max-height:440px;filter:drop-shadow(0 30px 40px rgba(0,0,0,.35))}
 @media(max-width:820px){.cover .wrap{grid-template-columns:1fr}.art{order:-1;max-width:340px;margin:0 auto -6px}.stats{max-width:none}}
 @media(max-width:420px){.stats>div{padding-left:10px}.stats span{font-size:12px}.cta{width:100%;justify-content:center}}
@@ -65,27 +72,116 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
       <a class="cta" href="#list">후보 살펴보기 <span aria-hidden="true">↓</span></a>
     </div>
     <figure class="art">
-      <svg viewBox="0 0 440 400" role="img" aria-label="빛이 들어오는 창틀 안에 펼쳐진 책">
+      <svg viewBox="0 0 440 400" role="img" aria-label="작가가 책상에 앉아 창밖을 바라보며 책을 쓰는 모습">
         <defs>
-          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3d6bff"/><stop offset=".55" stop-color="#1246FF"/><stop offset="1" stop-color="#0a2a9e"/></linearGradient>
-          <linearGradient id="frame" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#21407f"/><stop offset="1" stop-color="#0c2257"/></linearGradient>
-          <linearGradient id="pageL" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e3e9fb"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
-          <linearGradient id="pageR" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e8edfb"/></linearGradient>
-          <radialGradient id="glow" cx=".5" cy=".55" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d2a86"/><stop offset=".5" stop-color="#1a4bff"/><stop offset="1" stop-color="#5c86ff"/></linearGradient>
+          <linearGradient id="frame" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a4a8f"/><stop offset="1" stop-color="#0c2257"/></linearGradient>
+          <linearGradient id="deskTop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a5aa6"/><stop offset="1" stop-color="#22407f"/></linearGradient>
+          <linearGradient id="deskFront" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#142e66"/><stop offset="1" stop-color="#0b1f4d"/></linearGradient>
+          <linearGradient id="ray" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfdcff" stop-opacity=".42"/><stop offset="1" stop-color="#cfdcff" stop-opacity="0"/></linearGradient>
+          <linearGradient id="sweater" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f78ff"/><stop offset=".45" stop-color="#1f49d6"/><stop offset="1" stop-color="#0f2a86"/></linearGradient>
+          <linearGradient id="arm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a55e6"/><stop offset="1" stop-color="#173aa8"/></linearGradient>
+          <linearGradient id="hair" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b3a66"/><stop offset=".5" stop-color="#121a38"/><stop offset="1" stop-color="#0a1028"/></linearGradient>
+          <linearGradient id="skin" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffdcc4"/><stop offset="1" stop-color="#d9a383"/></linearGradient>
+          <linearGradient id="chair" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b4c9a"/><stop offset="1" stop-color="#0a1c48"/></linearGradient>
+          <linearGradient id="pageL" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#dfe6fb"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
+          <linearGradient id="pageR" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e6ecfb"/></linearGradient>
+          <radialGradient id="moonGlow"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+          <radialGradient id="lampGlow" cx=".5" cy=".2" r=".8"><stop offset="0" stop-color="#fff1d6" stop-opacity=".75"/><stop offset=".5" stop-color="#ffe2b0" stop-opacity=".18"/><stop offset="1" stop-color="#ffe2b0" stop-opacity="0"/></radialGradient>
+          <clipPath id="win"><path d="M100 248 V150 A120 120 0 0 1 340 150 V248 Z"/></clipPath>
         </defs>
-        <ellipse cx="220" cy="378" rx="170" ry="12" fill="#000" opacity=".3"/>
-        <path d="M66 360 V170 A154 154 0 0 1 374 170 V360 Z" fill="url(#frame)"/>
-        <path d="M86 342 V170 A134 134 0 0 1 354 170 V342 Z" fill="url(#sky)"/>
-        <g opacity=".5"><circle cx="292" cy="108" r="26" fill="#fff"/></g>
-        <g fill="#fff" opacity=".16"><rect x="120" y="128" width="64" height="5" rx="2.5"/><rect x="138" y="142" width="40" height="5" rx="2.5"/><rect x="262" y="176" width="56" height="5" rx="2.5"/></g>
-        <rect x="216" y="36" width="8" height="306" fill="#0c2257"/>
-        <rect x="86" y="196" width="268" height="8" fill="#0c2257"/><rect x="56" y="352" width="328" height="16" rx="4" fill="#1a3473"/>
-        <ellipse cx="220" cy="268" rx="150" ry="70" fill="url(#glow)" opacity=".55"/>
-        <path d="M220 330 C184 304 134 298 96 308 L96 244 C136 232 186 240 220 266 Z" fill="url(#pageL)"/>
-        <path d="M220 330 C256 304 306 298 344 308 L344 244 C304 232 254 240 220 266 Z" fill="url(#pageR)"/>
-        <path d="M220 266 L220 330" stroke="#081B42" stroke-width="3"/>
-        <g stroke="#1246FF" stroke-width="2.6" stroke-linecap="round" opacity=".55" fill="none"><path d="M116 262 C148 254 180 258 204 272"/><path d="M116 278 C148 270 180 274 204 288"/><path d="M116 294 C148 286 180 290 204 304"/><path d="M236 272 C260 258 292 254 324 262"/><path d="M236 288 C260 274 292 270 324 278"/><path d="M236 304 C260 290 292 286 324 294"/></g>
-        <path d="M300 54 L344 36 L334 66 Z" fill="#fff" opacity=".9"/>
+
+        <!-- floor shadow -->
+        <ellipse cx="220" cy="384" rx="200" ry="12" fill="#000" opacity=".35"/>
+
+        <!-- window -->
+        <path d="M84 256 V150 A136 136 0 0 1 356 150 V256 Z" fill="url(#frame)"/>
+        <g clip-path="url(#win)">
+          <rect x="100" y="20" width="240" height="240" fill="url(#sky)"/>
+          <circle cx="290" cy="84" r="46" fill="url(#moonGlow)"/>
+          <circle cx="290" cy="84" r="17" fill="#f4f7ff"/>
+          <circle cx="284" cy="80" r="3" fill="#dfe6fb"/><circle cx="295" cy="90" r="2.2" fill="#dfe6fb"/>
+          <g fill="#fff"><circle cx="140" cy="70" r="1.6"/><circle cx="176" cy="48" r="1.2"/><circle cx="246" cy="58" r="1.4"/><circle cx="318" cy="130" r="1.2"/><circle cx="132" cy="122" r="1.1"/><circle cx="200" cy="96" r="1"/></g>
+          <path d="M100 214 C140 196 170 204 206 192 C246 180 284 196 340 186 V250 H100 Z" fill="#3e66e6" opacity=".55"/>
+          <path d="M100 228 C150 216 190 226 236 214 C276 206 306 218 340 210 V250 H100 Z" fill="#163a9e" opacity=".85"/>
+          <g fill="#0f2a7a"><rect x="250" y="206" width="14" height="42"/><rect x="266" y="194" width="18" height="54"/><rect x="286" y="212" width="12" height="36"/><rect x="118" y="214" width="16" height="34"/></g>
+          <g fill="#ffe7b8" opacity=".85"><rect x="270" y="200" width="3" height="3"/><rect x="277" y="210" width="3" height="3"/><rect x="270" y="220" width="3" height="3"/><rect x="254" y="214" width="3" height="3"/><rect x="123" y="222" width="3" height="3"/></g>
+        </g>
+        <rect x="216" y="30" width="8" height="220" fill="#0c2257"/>
+        <rect x="100" y="150" width="240" height="7" fill="#0c2257"/>
+        <path d="M100 150 A120 120 0 0 1 340 150" fill="none" stroke="#5d7fd6" stroke-width="2" opacity=".6"/>
+        <rect x="72" y="248" width="296" height="12" rx="3" fill="#2f4f99"/>
+        <rect x="72" y="248" width="296" height="3" rx="1.5" fill="#6d8ee0" opacity=".7"/>
+
+        <!-- paper plane drifting out of the window -->
+        <g class="plane"><path d="M318 40 L362 22 L350 54 L340 44 Z" fill="#fff"/><path d="M340 44 L362 22 L346 48 Z" fill="#c9d6ff"/></g>
+
+        <!-- desk -->
+        <path d="M30 264 H410 L428 292 H12 Z" fill="url(#deskTop)"/>
+        <path d="M30 264 H410" stroke="#7f9be6" stroke-width="1.5" opacity=".6"/>
+        <rect x="12" y="292" width="416" height="22" fill="url(#deskFront)"/>
+        <rect x="12" y="292" width="416" height="2" fill="#4c6cc0" opacity=".7"/>
+        <rect x="28" y="314" width="14" height="62" fill="#0a1a44"/>
+        <rect x="398" y="314" width="14" height="62" fill="#0a1a44"/>
+        <!-- moonlight falling across the desk -->
+        <path d="M112 260 H330 L392 292 H60 Z" fill="url(#ray)"/>
+
+        <!-- desk lamp (left) -->
+        <ellipse cx="72" cy="276" rx="18" ry="5" fill="#0a1a44"/>
+        <rect x="58" y="270" width="28" height="6" rx="3" fill="#dfe6fb"/>
+        <path d="M72 270 L60 226 L92 206" fill="none" stroke="#dfe6fb" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M84 198 L112 214 L100 232 L76 216 Z" fill="#f4f7ff"/>
+        <path d="M100 232 L76 216 L82 226 L96 236 Z" fill="#c9d6ff"/>
+        <path d="M88 224 L40 300 H200 Z" fill="url(#lampGlow)"/>
+
+        <!-- stack of books (right) -->
+        <g>
+          <rect x="330" y="270" width="62" height="12" rx="2" fill="#0c2257"/><rect x="330" y="270" width="62" height="3" fill="#2f4f99"/>
+          <rect x="334" y="258" width="56" height="12" rx="2" fill="#f4f7ff"/><rect x="334" y="258" width="56" height="3" fill="#fff"/><rect x="334" y="262" width="56" height="2" fill="#1246FF"/>
+          <rect x="328" y="247" width="58" height="11" rx="2" fill="#1246FF"/><rect x="328" y="247" width="58" height="3" fill="#5c86ff"/>
+        </g>
+        <!-- mug -->
+        <rect x="398" y="262" width="16" height="18" rx="3" fill="#f4f7ff"/>
+        <path d="M414 266 q8 4 0 10" fill="none" stroke="#f4f7ff" stroke-width="3"/>
+        <ellipse cx="406" cy="263" rx="8" ry="2.4" fill="#3a2a22"/>
+        <g class="steam" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".55"><path d="M403 256 c-4 -6 4 -9 0 -16"/><path d="M410 256 c-4 -6 4 -9 0 -14"/></g>
+
+        <!-- open book being written -->
+        <ellipse cx="262" cy="288" rx="56" ry="6" fill="#06153a" opacity=".45"/>
+        <path d="M262 274 C246 266 228 266 212 270 L206 286 C224 282 244 283 262 290 Z" fill="url(#pageL)"/>
+        <path d="M262 274 C278 266 298 265 314 268 L322 284 C302 281 282 283 262 290 Z" fill="url(#pageR)"/>
+        <path d="M262 274 V290" stroke="#9fb2e6" stroke-width="1.2"/>
+        <g stroke="#1246FF" stroke-width="1.3" opacity=".6" fill="none" stroke-linecap="round"><path d="M216 275 C228 272 242 273 254 277"/><path d="M214 280 C226 277 240 278 252 282"/><path d="M270 277 C282 273 296 272 308 273"/><path d="M272 282 C284 278 298 277 312 278"/></g>
+
+        <!-- writer, seen from behind, gazing out the window -->
+        <g>
+          <!-- left arm resting on desk -->
+          <path d="M132 246 C116 262 112 280 128 290" fill="none" stroke="url(#arm)" stroke-width="20" stroke-linecap="round"/>
+          <!-- torso -->
+          <path d="M116 312 C114 270 124 242 146 232 Q166 224 188 232 C210 242 220 270 218 312 Z" fill="url(#sweater)"/>
+          <path d="M188 232 C210 242 220 270 218 312" fill="none" stroke="#9fb6ff" stroke-width="2.5" opacity=".7"/>
+          <path d="M150 236 C160 256 160 284 152 312" fill="none" stroke="#0b2470" stroke-width="2" opacity=".35"/>
+          <!-- writing arm reaching to the book -->
+          <path d="M204 244 C222 254 236 266 246 278" fill="none" stroke="url(#arm)" stroke-width="19" stroke-linecap="round"/>
+          <path d="M208 236 C226 248 240 262 252 274" fill="none" stroke="#9fb6ff" stroke-width="2" opacity=".6"/>
+          <ellipse cx="252" cy="281" rx="8" ry="5.5" fill="url(#skin)"/>
+          <path class="pen" d="M250 284 L266 260" stroke="#081B42" stroke-width="3" stroke-linecap="round"/>
+          <path d="M264 263 L266 260" stroke="#1246FF" stroke-width="3" stroke-linecap="round"/>
+          <!-- neck and head -->
+          <rect x="158" y="210" width="18" height="22" rx="7" fill="#c88f70"/>
+          <path d="M186 196 C190 206 186 214 178 218" fill="none" stroke="url(#skin)" stroke-width="7" stroke-linecap="round"/>
+          <ellipse cx="183" cy="200" rx="4" ry="6" fill="url(#skin)"/>
+          <circle cx="166" cy="194" r="22" fill="url(#hair)"/>
+          <path d="M150 182 C160 168 182 168 188 186" fill="none" stroke="#5d7fd6" stroke-width="2.5" stroke-linecap="round" opacity=".75"/>
+          <path d="M146 204 C150 214 160 218 170 216" fill="none" stroke="#0a1028" stroke-width="3" opacity=".6"/>
+        </g>
+
+        <!-- chair back, closest to the viewer -->
+        <rect x="130" y="282" width="76" height="62" rx="12" fill="url(#chair)"/>
+        <rect x="130" y="282" width="76" height="4" rx="2" fill="#7f9be6" opacity=".6"/>
+        <path d="M202 288 V338" stroke="#5d7fd6" stroke-width="2" opacity=".45"/>
+        <rect x="161" y="344" width="14" height="26" fill="#0a1c48"/>
+        <path d="M134 378 L168 368 L202 378" fill="none" stroke="#0a1c48" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>
     </figure>
   </div>

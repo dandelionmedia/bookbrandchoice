@@ -339,7 +339,7 @@ function take(d){
 }
 
 function paint(){
-  document.querySelectorAll('.vote').forEach(b=>{
+  document.querySelectorAll('.vote[data-i]').forEach(b=>{
     const i=+b.dataset.i,card=$('c'+i),mine=myVote===i;
     card.classList.toggle('mine',mine);card.querySelector('.badge').hidden=!mine;
     if(myVote!==null){b.disabled=true;b.textContent=mine?'✓ 내가 투표한 로고':'투표 완료'}
